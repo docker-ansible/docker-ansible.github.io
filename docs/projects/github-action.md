@@ -55,8 +55,12 @@ The `v1.1.2` action exposes the following contract:
 
 The sole output is `exit-code`, the exit code returned by `ansible-playbook`.
 The action requires a GitHub Actions runner with Docker and `GITHUB_WORKSPACE`
-set by the workflow environment. If `ansible-playbook` exits nonzero, the action
-writes that value to `exit-code` and then fails the step.
+set by the workflow environment. The checked-out repository is mounted at
+`/ansible`, and the command runs from `/ansible/<working-directory>`.
+Requirements installation and image-pull failures exit with status 1. If
+`ansible-playbook` exits nonzero, the action writes that value to `exit-code`
+and then fails the step; set `continue-on-error: true` on the action step when a
+later step must inspect that output.
 Workflows should grant only `contents: read` when using `actions/checkout`.
 
 For a localhost-only playbook, use a no-SSH inventory and the local connection:
@@ -139,6 +143,10 @@ jobs:
 The action also supports Galaxy requirements, Vault passwords, SSH keys,
 `known_hosts`, extra variables, and additional `ansible-playbook` options as
 listed in the contract above.
+
+When both Vault inputs are supplied, `vault-password` takes precedence and
+`vault-password-file` is ignored. The file input is resolved relative to
+`working-directory`.
 
 ## Why this composite action?
 

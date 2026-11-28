@@ -2,10 +2,11 @@
 
 Mitogen can accelerate some Ansible runs by replacing the default execution strategy with Mitogen's strategy plugin. It is most useful for many-host, many-task playbooks where connection setup and module transfer overhead are significant.
 
-Current `willhallonline/ansible` images already include Mitogen. In a container
-workflow, configure `ansible.cfg` with `strategy_plugins` and
+Current active `willhallonline/ansible` images include Mitogen and `jmespath`.
+In a container workflow, configure `ansible.cfg` with `strategy_plugins` and
 `strategy = mitogen_linear`; use a derived image only when you need to pin or
-override the bundled Mitogen version.
+override the bundled Mitogen version. Verify the selected tag before relying on
+the package in a long-lived workflow.
 
 !!! warning "Check compatibility"
     Mitogen must support the `ansible-core` version in your selected image tag. Test with a small inventory before enabling it in CI or production.

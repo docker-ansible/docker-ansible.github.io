@@ -99,8 +99,17 @@ aliases plus 20 retained tags for legacy Ansible 2.16/2.17 lines. Ansible
 support matrix. Use the core project's
 [supported-tags table](https://github.com/willhallonline/docker-ansible#supported-tags-and-respective-dockerfile-links)
 as the source of truth for published image support.
+Its compatibility ranges are Alpine 3.21–3.24; Debian Bookworm and Bookworm
+Slim through Ansible 2.19; Debian Trixie and Trixie Slim from 2.17 through
+2.22; Rocky Linux 10 from 2.16 through 2.21; Ubuntu 22.04 for 2.16–2.17;
+Ubuntu 24.04 for 2.16–2.21; and Ubuntu 26.04 for 2.20–2.22. These ranges
+describe test coverage, not a promise that every retained tag is actively
+maintained.
 Each job pins `willhallonline/docker-ansible-github-action@v1.1.1`, runs a
-localhost playbook smoke test, and asserts the `exit-code` output is zero.
+localhost playbook smoke test, and asserts that the action's
+`steps.ansible.outputs.exit-code` output is the string `0`.
+This repository is an integration/smoke-test project, not a production
+workflow example.
 The workflow runs weekly on Monday at 06:00 UTC with up to 20 matrix jobs in
 parallel and is also run on pushes, pull requests, and manual dispatch.
 

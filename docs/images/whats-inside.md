@@ -17,6 +17,8 @@ Each supported image includes these Python packages from PyPI:
 | `ansible-core` | The core Ansible runtime and command-line tools |
 | `ansible` | The community package with bundled collections |
 | `ansible-lint` | Linting and policy checks for playbooks, roles, and collections |
+| `mitogen` | Optional strategy plugins for reducing connection and module-transfer overhead |
+| `jmespath` | JSON query support used by Ansible filters and related tooling |
 
 The current supported Ansible core streams are:
 
