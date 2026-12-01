@@ -9,6 +9,12 @@ Each image includes Ansible components and supporting runtime tools:
 - `ansible-lint`
 - Python
 
+Active images also include Mitogen and `jmespath`. They run as the non-root
+`ansible` user by default and define a Docker healthcheck that runs
+`ansible --version` every 30 seconds with a 5-second timeout, a 5-second start
+period, and three retries. The healthcheck confirms that the Ansible command is
+available; it does not validate a playbook, inventory, or remote host.
+
 !!! tip "Project mount convention"
     Mount the current project at `/ansible` and run commands with `--workdir=/ansible`:
 

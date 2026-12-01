@@ -21,6 +21,8 @@ jobs:
 
       - name: Update upstream snapshot
         run: python3 scripts/update-upstream-snapshot.py
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Commit snapshot updates
         run: |

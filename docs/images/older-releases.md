@@ -49,6 +49,13 @@ others, these archive paths:
 | Rocky Linux 9 | [`archive/ansible-core/rockylinux-9`](https://github.com/willhallonline/docker-ansible/tree/v6.4.12/archive/ansible-core/rockylinux-9) |
 | Ubuntu 20.04 | [`archive/ansible-core/ubuntu-20.04`](https://github.com/willhallonline/docker-ansible/tree/v6.4.12/archive/ansible-core/ubuntu-20.04) |
 
+These archive paths identify historical base-image definitions, not active
+Ansible-version support. In particular, do not infer a current or published
+`2.14`/`2.15` Rocky Linux 9 tag from the archived `rockylinux-9` directory.
+The upstream repository also retains an `ansible-core/ubuntu-22.04` Dockerfile
+for historical tooling, but it has no active workflow entries and is not an
+active published variant.
+
 Alpine 3.20 was removed from the supported builds and does not have an
 `archive/ansible-core/alpine-3.20` directory in this source tree. Historical
 registry tags may still be visible, but they are not active builds or supported

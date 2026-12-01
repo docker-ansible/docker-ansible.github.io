@@ -7,7 +7,7 @@ This page explains how the project is tested and how you can run quick smoke
 tests before relying on an image in your own automation.
 
 The current image-test release is `v2.7.6`. The action integration-test release
-is `v1.1.1`. The current default-branch snapshot, verified on 2026-11-25, is:
+is `v1.1.1`. The current default-branch snapshot, verified on 2026-12-01, is:
 
 | Project | `main` commit | Release/tag |
 | --- | --- | --- |
@@ -62,10 +62,14 @@ pull requests build without publishing. The workflow runs once weekly on
 Monday at 02:00 UTC, and also supports pushes to `main` and manual dispatch.
 The `v2.7.6` release aligns the systemd test images with the current
 2.18–2.22 core-image matrix and documents the repository's digest-based smoke
-test. The latest successful matrix build is
-[#45154020409](https://github.com/willhallonline/docker-ansible-test/actions/runs/45154020409)
-at the current `main` commit
+test. The latest successful repository workflow run is
+[#46379606407](https://github.com/willhallonline/docker-ansible-test/actions/runs/46379606407)
+from 2026-11-30 at the current `main` commit
 [`36be23650eb774aa088c4477c7f2a111f937d374`](https://github.com/willhallonline/docker-ansible-test/commit/36be23650eb774aa088c4477c7f2a111f937d374).
+It is a successful Dependabot update workflow run; the latest successful
+Docker Ansible Test Matrix Build remains
+[#45154020409](https://github.com/willhallonline/docker-ansible-test/actions/runs/45154020409)
+from 2026-11-23.
 
 After a published image is built, CI runs the exact GHCR image by its immutable
 build digest with cgroup support, `/run` and `/run/lock` tmpfs mounts, and
@@ -99,8 +103,17 @@ aliases plus 20 retained tags for legacy Ansible 2.16/2.17 lines. Ansible
 support matrix. Use the core project's
 [supported-tags table](https://github.com/willhallonline/docker-ansible#supported-tags-and-respective-dockerfile-links)
 as the source of truth for published image support.
+Its compatibility ranges are Alpine 3.21–3.24; Debian Bookworm and Bookworm
+Slim through Ansible 2.19; Debian Trixie and Trixie Slim from 2.17 through
+2.22; Rocky Linux 10 from 2.16 through 2.21; Ubuntu 22.04 for 2.16–2.17;
+Ubuntu 24.04 for 2.16–2.21; and Ubuntu 26.04 for 2.20–2.22. These ranges
+describe test coverage, not a promise that every retained tag is actively
+maintained.
 Each job pins `willhallonline/docker-ansible-github-action@v1.1.1`, runs a
-localhost playbook smoke test, and asserts the `exit-code` output is zero.
+localhost playbook smoke test, and asserts that the action's
+`steps.ansible.outputs.exit-code` output is the string `0`.
+This repository is an integration/smoke-test project, not a production
+workflow example.
 The workflow runs weekly on Monday at 06:00 UTC with up to 20 matrix jobs in
 parallel and is also run on pushes, pull requests, and manual dispatch.
 
